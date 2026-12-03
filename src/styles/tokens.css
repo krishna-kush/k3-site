@@ -1,0 +1,77 @@
+/* k3 tokens: bone and graphite hardware with one cobalt accent.
+   Colours use light-dark(), so flipping color-scheme flips the whole theme.
+   The system picks unless the header switch set html[data-theme]. App brand
+   colours live in src/data/projects.ts and stay inside each app's module. */
+:root {
+  color-scheme: light dark;
+
+  /* The case, the plates bolted to it and the print on them. */
+  --bg: light-dark(#ebe7de, #111113);
+  --plate: light-dark(#f4f1ea, #19191c);
+  --plate-2: light-dark(#e2ddd2, #222226);
+  --ink: light-dark(#17171a, #eeebe4);
+  --muted: light-dark(#5b5852, #a19e97);
+  --line: light-dark(rgb(23 23 26 / 0.12), rgb(238 235 228 / 0.1));
+  --line-2: light-dark(rgb(23 23 26 / 0.24), rgb(238 235 228 / 0.2));
+  --shade: light-dark(rgb(74 60 36 / 0.24), rgb(0 0 0 / 0.62));
+  --sheen: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.06));
+
+  /* Cobalt, the k3 accent. --accent-ink is the version that reads as text. */
+  --accent: #2b3cff;
+  --accent-ink: light-dark(#2433e6, #9aa2ff);
+  --on-accent: #ffffff;
+
+  /* Keycap plastics: bone alphas, graphite mods (cream ones at night). */
+  --alpha: light-dark(#fbf9f3, #2e2e33);
+  --mod: light-dark(#2b2b30, #e6e1d6);
+  --mod-ink: light-dark(#f2efe8, #19191c);
+
+  /* Status lights. */
+  --led-go: #2fd27a;
+  --led-wait: #ffad1f;
+
+  /* The keypad's little screen: reflective by day, backlit at night. */
+  --lcd: light-dark(#c3cbaf, #0c110e);
+  --lcd-ink: light-dark(#1f271b, #8dffb0);
+  --lcd-ghost: light-dark(rgb(31 39 27 / 0.07), rgb(141 255 176 / 0.05));
+
+  --sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Martian Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --wrap: 1200px;
+  --gutter: 16px;
+
+  --press: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  /* 1 at night, 0 by day: lets CSS move things (switch knobs, LEDs) by theme. */
+  --night: 0;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, 0.141, 0.468, 0.836, 1.135, 1.307, 1.344, 1.278, 1.159, 1.034, 0.938, 0.888, 0.883, 0.911,
+        0.954, 0.996, 1.026, 1.04, 1.039, 1.028, 1.013, 0.999, 0.99, 0.986, 0.987, 0.991, 0.997, 1.001, 1);
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --night: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --night: 1;
+  }
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: 32px;
+  }
+}

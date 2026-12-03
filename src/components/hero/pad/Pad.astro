@@ -1,0 +1,246 @@
+---
+// The hero keypad: a little k3 device with a screen and keys to press.
+// pad.ts wires it up; each key carries its own screen line in data-say.
+import ProjectMark from '../../brand/ProjectMark.astro';
+import Screws from '../../hw/Screws.astro';
+import Lcd from './Lcd.astro';
+import { projects } from '../../../data/projects';
+import { K_LINE, NEXT_LINE, STUDIO_QUIPS, THREE_LINE, appLine } from './lines';
+
+const quips = JSON.stringify([...projects.flatMap((p) => p.quips), ...STUDIO_QUIPS]);
+---
+
+<div class="pad" data-pad>
+  <Screws />
+  <div class="head" aria-hidden="true">
+    <span><span class="k3">k3</span> · keypad</span>
+    <span class="pwr"><i class="led"></i>Pwr</span>
+  </div>
+
+  <Lcd />
+
+  <div class="keys" role="group" aria-label="Keypad">
+    <button type="button" class="key pk" style="--i:0" data-key="k" data-hot="k" data-say={K_LINE}>
+      <span class="cap"><b>K</b></span>
+    </button>
+    <button
+      type="button"
+      class="key key--accent pk"
+      style="--i:1"
+      data-key="3"
+      data-hot="3"
+      data-pitch="0.9"
+      data-say={THREE_LINE}
+    >
+      <span class="cap"><b>3</b></span>
+    </button>
+    <button
+      type="button"
+      class="key key--mod pk theme"
+      style="--i:2"
+      role="switch"
+      aria-checked="false"
+      aria-label="Night mode"
+      data-key="theme"
+      data-hot="l"
+      data-pitch="0.8"
+    >
+      <span class="cap">
+        <i class="hot" aria-hidden="true">L</i>
+        <i class="led" aria-hidden="true"></i>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"></path>
+        </svg>
+        <small aria-hidden="true">Night</small>
+      </span>
+    </button>
+    <button
+      type="button"
+      class="key key--mod pk sound"
+      style="--i:3"
+      aria-pressed="false"
+      aria-label="Key sounds"
+      data-key="sound"
+      data-hot="s"
+      data-pitch="0.8"
+    >
+      <span class="cap">
+        <i class="hot" aria-hidden="true">S</i>
+        <i class="led" aria-hidden="true"></i>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4Z" fill="currentColor"></path>
+          <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <small aria-hidden="true">Sound</small>
+      </span>
+    </button>
+
+    {
+      projects.map((p, i) => (
+        <button
+          type="button"
+          class="key pk app"
+          style={`--i:${i + 4}`}
+          aria-label={p.name}
+          data-key={p.id}
+          data-hot={p.name[0]!.toLowerCase()}
+          data-jump={`#${p.id}`}
+          data-say={appLine(p)}
+        >
+          <span class="cap">
+            <i class="hot" aria-hidden="true">
+              {p.name[0]}
+            </i>
+            <ProjectMark id={p.id} size={30} />
+            <small aria-hidden="true">{p.name}</small>
+          </span>
+        </button>
+      ))
+    }
+
+    <button type="button" class="key pk" style="--i:7" aria-label="What's next" data-key="new" data-hot="?" data-say={NEXT_LINE}>
+      <span class="cap"><b>?</b><small aria-hidden="true">Next</small></span>
+    </button>
+
+    <button type="button" class="key pk space" style="--i:8" aria-label="Space: say something" data-key="space" data-pitch="0.75" data-quips={quips}>
+      <span class="cap"><small aria-hidden="true">Space · say something</small></span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import './pad';
+</script>
+
+<style>
+  .pad {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    justify-self: center;
+    padding: 20px 18px 22px;
+    background: linear-gradient(var(--plate), color-mix(in oklab, var(--plate), var(--plate-2) 55%));
+    border-radius: 30px;
+    box-shadow:
+      inset 0 1px 0 var(--sheen),
+      inset 0 -2px 0 rgb(0 0 0 / 0.06),
+      0 0 0 1px var(--line-2),
+      0 44px 70px -40px var(--shade),
+      0 18px 30px -22px var(--shade);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px 12px;
+    font: 500 0.625rem/1 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .pwr {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .pwr .led {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* The keys sit down in a recessed plate. */
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    padding: 11px;
+    background: var(--plate-2);
+    border-radius: 18px;
+    box-shadow:
+      inset 0 2px 6px var(--shade),
+      inset 0 0 0 1px var(--line);
+  }
+
+  .pk {
+    --depth: 7px;
+    --r: 12px;
+    aspect-ratio: 1;
+  }
+
+  .pk > .cap {
+    position: relative;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px;
+    white-space: normal;
+  }
+
+  .pk b {
+    font-size: clamp(1.375rem, 5.4vw, 1.875rem);
+    font-weight: 800;
+    font-stretch: 118%;
+    line-height: 1;
+  }
+
+  .pk small {
+    font: 500 0.5625rem/1.1 var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  /* The shortcut, printed small in the corner like a real keycap. */
+  .hot {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    font: 600 0.5625rem/1 var(--mono);
+    font-style: normal;
+    opacity: 0.5;
+  }
+
+  .pk .led {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 6px;
+    height: 6px;
+  }
+
+  .theme .led {
+    opacity: calc(0.25 + var(--night) * 0.75);
+  }
+
+  .sound[aria-pressed='false'] .led {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+
+  .app :global(svg),
+  .app :global(img) {
+    width: clamp(22px, 7vw, 30px);
+    height: auto;
+  }
+
+  .space {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    height: 54px;
+  }
+
+  /* On phones the keys are too small for app names; the logos say enough. */
+  @media (max-width: 520px) {
+    .app small {
+      display: none;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .hot {
+      display: none;
+    }
+  }
+</style>

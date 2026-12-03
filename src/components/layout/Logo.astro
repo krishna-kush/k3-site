@@ -1,0 +1,33 @@
+---
+// The k3 logo: two keycaps, a graphite k and a cobalt 3.
+---
+
+<a class="logo" href="/" aria-label="k3 home">
+  <span class="key key--mod" data-pitch="1.1"><span class="cap">k</span></span>
+  <span class="key key--accent" data-pitch="0.9"><span class="cap">3</span></span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    gap: 3px;
+    text-decoration: none;
+  }
+
+  .key {
+    --depth: 4px;
+    --travel: 2px;
+    --r: 8px;
+    padding: 1.5px 2px var(--depth);
+  }
+
+  .cap {
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 1;
+  }
+</style>

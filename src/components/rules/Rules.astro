@@ -1,0 +1,54 @@
+---
+import RuleSwitch from './RuleSwitch.astro';
+import { principles } from '../../data/principles';
+---
+
+<section class="section wrap" id="rules">
+  <div class="section-head reveal">
+    <p class="label">How we build</p>
+    <h2>Rules we don't bend.</h2>
+    <p>These switches are glued on. Go ahead, try one.</p>
+  </div>
+
+  <ul class="rules">
+    {
+      principles.map((rule) => (
+        <li class="rule plate reveal">
+          <RuleSwitch title={rule.title} />
+          <h3>{rule.title}</h3>
+          <p>{rule.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .rules {
+    display: grid;
+    gap: clamp(16px, 2.4vw, 24px);
+  }
+
+  @media (min-width: 900px) {
+    .rules {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .rule {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    padding: clamp(24px, 3.4vw, 34px);
+    border-radius: 22px;
+  }
+
+  h3 {
+    margin-top: 14px;
+    font-size: clamp(1.375rem, 2.4vw, 1.625rem);
+  }
+
+  p {
+    color: var(--muted);
+  }
+</style>

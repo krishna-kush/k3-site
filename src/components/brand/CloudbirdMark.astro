@@ -1,0 +1,19 @@
+---
+// A bird made of a cloud. Cloudbird has no logo of its own yet.
+interface Props {
+  size?: number;
+}
+const { size = 40 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="#9333ea"></rect>
+  <path class="wing" d="M17 41 L7 33 L10 46 Z" fill="#ffffff"></path>
+  <circle cx="22" cy="39" r="8" fill="#ffffff"></circle>
+  <circle cx="33" cy="30" r="11" fill="#ffffff"></circle>
+  <circle cx="44" cy="37" r="9" fill="#ffffff"></circle>
+  <rect x="22" y="37" width="22" height="9" fill="#ffffff"></rect>
+  <path d="M42 26 L53 25 L43 32 Z" fill="#f59e0b"></path>
+  <circle cx="37" cy="27" r="2.4" fill="#16131a"></circle>
+  <path d="M24 39 q7 6 14 0" fill="none" stroke="#9333ea" stroke-width="2.6" stroke-linecap="round"></path>
+</svg>

@@ -1,0 +1,12 @@
+---
+// PhoneCanDo's own logo: signal red over safety amber.
+interface Props {
+  size?: number;
+}
+const { size = 40 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 256 256" aria-hidden="true">
+  <rect x="40" y="40" width="200" height="200" fill="#f59e0b"></rect>
+  <rect x="16" y="16" width="200" height="200" fill="#f02038"></rect>
+</svg>

@@ -1,0 +1,30 @@
+---
+// A keycap link (with href) or button. tone picks the plastic; tint and
+// legend paint it any colour instead.
+type Tone = 'alpha' | 'mod' | 'accent';
+type Size = 'sm' | 'md' | 'lg' | 'xl';
+
+interface Props {
+  href?: string;
+  tone?: Tone;
+  size?: Size;
+  tint?: string;
+  legend?: string;
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const { href, tone = 'alpha', size = 'md', tint, legend, class: cls, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const vars = [tint && `--tint:${tint}`, legend && `--legend:${legend}`].filter(Boolean).join(';');
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : 'button'}
+  class:list={['key', `key--${tone}`, `key--${size}`, cls]}
+  style={vars || undefined}
+  {...rest}
+>
+  <span class="cap"><slot /></span>
+</Tag>

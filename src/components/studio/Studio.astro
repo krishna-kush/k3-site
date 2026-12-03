@@ -1,0 +1,37 @@
+---
+import MakerLabel from './MakerLabel.astro';
+import { site } from '../../data/site';
+---
+
+<section class="section wrap" id="studio">
+  <div class="split">
+    <div class="section-head reveal">
+      <p class="label">Who's behind this</p>
+      <h2>A small studio with big opinions.</h2>
+      <p>
+        {site.name} is the company behind our apps on Google Play and everywhere else they ship. We build for phones,
+        desktops and the web, from Rust servers to the tiniest easter eggs, and we answer our own email.
+      </p>
+    </div>
+    <MakerLabel />
+  </div>
+</section>
+
+<style>
+  .split {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .split {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 64px;
+    }
+
+    .section-head {
+      margin-bottom: 0;
+    }
+  }
+</style>

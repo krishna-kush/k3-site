@@ -1,0 +1,94 @@
+---
+// The rating label you'd find stuck on the back of a k3 device.
+import Barcode from './Barcode.astro';
+import { site } from '../../data/site';
+
+const rows: [string, string][] = [
+  ['Maker', site.name],
+  ['Builds for', 'Android · Web · Desktop'],
+  ['Inbox', site.email],
+  ['Input', 'Ideas, bug reports, hellos'],
+  ['Output', 'Software that hands you the keys'],
+];
+---
+
+<figure class="label-plate reveal">
+  <figcaption class="top">
+    <span class="mark">{site.name}</span>
+    <span class="kind">Rating label</span>
+  </figcaption>
+
+  <dl>
+    {
+      rows.map(([k, v]) => (
+        <div>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <Barcode text="K3-STUDIO" />
+</figure>
+
+<style>
+  .label-plate {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+    padding: 22px 22px 20px;
+    font-family: var(--mono);
+    background: linear-gradient(140deg, light-dark(#f7f5f0, #26262b), light-dark(#dedad0, #1b1b1f));
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 var(--sheen),
+      0 0 0 1px var(--line-2),
+      0 30px 50px -30px var(--shade);
+    rotate: -1.5deg;
+  }
+
+  .top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .mark {
+    font: 800 2.25rem/1 var(--sans);
+    font-stretch: 125%;
+    letter-spacing: -0.04em;
+  }
+
+  .kind {
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 8.5em 1fr;
+    gap: 10px;
+    padding-block: 7px;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dt {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  dd {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+</style>

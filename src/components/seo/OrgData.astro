@@ -1,0 +1,30 @@
+---
+// Tells search engines who we are: the company and its website.
+import { site } from '../../data/site';
+
+const home = `${site.url}/`;
+const org = `${site.url}/#org`;
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': org,
+      name: site.name,
+      url: home,
+      logo: `${site.url}/icon-512.png`,
+      email: site.email,
+      description: site.description,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#site`,
+      name: site.name,
+      url: home,
+      publisher: { '@id': org },
+    },
+  ],
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />

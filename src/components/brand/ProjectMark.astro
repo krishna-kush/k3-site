@@ -1,0 +1,15 @@
+---
+import type { ProjectId } from '../../data/projects';
+import CloudbirdMark from './CloudbirdMark.astro';
+import PhoneCanDoMark from './PhoneCanDoMark.astro';
+import TarfMark from './TarfMark.astro';
+
+interface Props {
+  id: ProjectId;
+  size?: number;
+}
+const { id, size } = Astro.props;
+const Mark = { phonecando: PhoneCanDoMark, tarf: TarfMark, cloudbird: CloudbirdMark }[id];
+---
+
+<Mark size={size} />

@@ -1,0 +1,61 @@
+---
+// "keys" in the headline, spelled out on real keycaps that drop into place
+// one by one. Screen readers just hear the word.
+const letters = [...'KEYS'];
+---
+
+<span class="sr-only">keys</span><span class="word" aria-hidden="true"
+  >{
+    letters.map((c, i) => (
+      <span class="key" style={`--i:${i}`} data-pitch={1 + i * 0.08}>
+        <span class="cap">{c}</span>
+      </span>
+    ))
+  }</span
+>
+
+<style>
+  .word {
+    display: inline-flex;
+    gap: 0.06em;
+    vertical-align: 0.04em;
+  }
+
+  .key {
+    --depth: 0.1em;
+    --travel: 0.05em;
+    --r: 0.16em;
+    padding: 0.025em 0.035em var(--depth);
+    font-size: 0.66em;
+    letter-spacing: 0;
+  }
+
+  .key:nth-child(odd) {
+    --tint: var(--accent);
+    --legend: var(--on-accent);
+  }
+
+  .cap {
+    min-width: 1.15em;
+    padding: 0.14em 0.2em 0.1em;
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .key {
+      animation: k3-drop 0.55s var(--spring) calc(0.35s + var(--i) * 0.12s) backwards;
+    }
+  }
+
+  @keyframes k3-drop {
+    from {
+      opacity: 0;
+      translate: 0 -0.7em;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import AppModule from './AppModule.astro';
+import Cooking from './Cooking.astro';
+import { projects } from '../../data/projects';
+---
+
+<section class="section wrap" id="apps">
+  <div class="section-head reveal">
+    <p class="label">The lineup</p>
+    <h2>Different apps. Same stubborn idea.</h2>
+    <p>Each one takes something the big platforms keep for themselves and hands it back to you.</p>
+  </div>
+
+  <div class="list">
+    {projects.map((project) => <AppModule project={project} />)}
+    <Cooking />
+  </div>
+</section>
+
+<style>
+  .list {
+    display: grid;
+    gap: clamp(20px, 3vw, 32px);
+  }
+</style>

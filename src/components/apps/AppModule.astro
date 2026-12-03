@@ -1,0 +1,189 @@
+---
+// One app, laid out like a product module: its key and name on the left,
+// the story, a spec sheet and what's inside on the right. The app's own
+// colour shows on the tab at the top and on its key.
+import ProjectMark from '../brand/ProjectMark.astro';
+import Screws from '../hw/Screws.astro';
+import Key from '../keys/Key.astro';
+import Spec from './Spec.astro';
+import Status from './Status.astro';
+import type { Project } from '../../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+const nameId = `${p.id}-name`;
+// Darken the key a touch when its legend is white, so the text stays readable.
+const keyTint = p.brand.on === '#ffffff' ? `color-mix(in oklab, ${p.brand.color}, black 9%)` : p.brand.color;
+---
+
+<article class="module plate reveal" id={p.id} aria-labelledby={nameId} style={`--brand:${p.brand.color}`}>
+  <Screws />
+  <div class="inner">
+    <div class="id">
+      <div class="row">
+        <span class="key mark" aria-hidden="true"><span class="cap"><ProjectMark id={p.id} size={52} /></span></span>
+        <Status status={p.status} />
+      </div>
+      <p class="domain">{p.domain}</p>
+      <h3 id={nameId}>{p.name}</h3>
+      <p class="tagline">{p.tagline}</p>
+      <Key
+        href={p.url}
+        size="lg"
+        tint={keyTint}
+        legend={p.brand.on}
+        class="cta"
+      >
+        {p.cta} <span aria-hidden="true">↗</span>
+      </Key>
+    </div>
+
+    <div class="body">
+      <p class="blurb">{p.blurb}</p>
+      <div class="cols">
+        <Spec
+          rows={[
+            ['Runs on', p.runs.join(' · ')],
+            ['Price', p.price],
+            ['Web', p.domain],
+          ]}
+        />
+        <div>
+          <p class="label bare">What's inside</p>
+          <ol class="points">
+            {
+              p.points.map((point, i) => (
+                <li>
+                  <span class="n">{String(i + 1).padStart(2, '0')}</span>
+                  {point}
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .module {
+    container-type: inline-size;
+    padding: clamp(28px, 5vw, 52px) clamp(22px, 5vw, 52px);
+    scroll-margin-top: 24px;
+  }
+
+  /* A colour tab on the top edge, like a coded label. */
+  .module::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: clamp(22px, 5vw, 52px);
+    width: 72px;
+    height: 6px;
+    background: var(--brand);
+    border-radius: 0 0 4px 4px;
+  }
+
+  .inner {
+    display: grid;
+    gap: 36px;
+  }
+
+  @container (min-width: 760px) {
+    .inner {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+      gap: 56px;
+    }
+  }
+
+  .id {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  /* The app's logo on a big bone keycap. */
+  .mark {
+    --depth: 8px;
+    --r: 16px;
+    cursor: default;
+  }
+
+  .mark > .cap {
+    padding: 12px;
+  }
+
+  .domain {
+    font: 500 0.75rem/1 var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  h3 {
+    font-size: clamp(2rem, 4.6vw, 3rem);
+  }
+
+  .tagline {
+    font-size: clamp(1.125rem, 2vw, 1.3125rem);
+    font-weight: 600;
+  }
+
+  .id :global(.cta) {
+    margin-top: 12px;
+  }
+
+  .body {
+    display: grid;
+    gap: 28px;
+    align-content: start;
+  }
+
+  .blurb {
+    max-width: 60ch;
+    font-size: 1.0625rem;
+    color: var(--muted);
+  }
+
+  .cols {
+    display: grid;
+    gap: 28px;
+  }
+
+  @container (min-width: 1000px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+  }
+
+  .points {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .points li {
+    display: grid;
+    grid-template-columns: 2.4em 1fr;
+    gap: 6px;
+    line-height: 1.45;
+  }
+
+  .n {
+    padding-top: 0.2em;
+    font: 500 0.6875rem/1.4 var(--mono);
+    color: var(--accent-ink);
+  }
+</style>

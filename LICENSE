@@ -1,0 +1,22 @@
+k3 website
+Copyright (c) 2026 k3. All rights reserved.
+
+This repository holds the source of the k3 website, kthree.xyz. It is public
+so you can read it. That is the only permission this notice gives.
+
+You may not copy, change, publish, share or reuse any part of this
+repository, in whole or in part, without our written permission. That
+includes its code, design, text, images, and the k3, PhoneCanDo, Tarf and
+Cloudbird names and logos.
+
+GitHub's terms let people view and fork public repositories on GitHub
+itself. Nothing here gives any right beyond that.
+
+The one exception is the fonts in src/assets/fonts/. They are cut-down copies
+of Archivo and Martian Mono and stay under the SIL Open Font License,
+Version 1.1. The licence for each sits next to it as a -OFL.txt file.
+
+To ask for permission, write to hi@kthree.xyz.
+
+The contents of this repository are provided "as is", without warranty of
+any kind.

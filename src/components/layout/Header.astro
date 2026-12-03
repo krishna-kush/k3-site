@@ -1,0 +1,75 @@
+---
+import Logo from './Logo.astro';
+import ThemeSwitch from '../theme/ThemeSwitch.astro';
+
+const links = [
+  { href: '/#apps', label: 'Apps' },
+  { href: '/#rules', label: 'Rules' },
+  { href: '/#studio', label: 'Studio' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header>
+  <div class="wrap bar">
+    <Logo />
+    <nav aria-label="Sections">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <ThemeSwitch />
+  </div>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 72px;
+  }
+
+  nav {
+    display: none;
+    gap: 28px;
+  }
+
+  @media (min-width: 720px) {
+    nav {
+      display: flex;
+    }
+  }
+
+  nav a {
+    position: relative;
+    padding-block: 6px;
+    font: 500 0.75rem/1 var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--accent);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.25s var(--press);
+  }
+
+  nav a:hover {
+    color: var(--ink);
+  }
+
+  nav a:hover::after {
+    scale: 1 1;
+  }
+</style>

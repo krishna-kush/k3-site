@@ -1,0 +1,73 @@
+---
+// 404 on keycaps, with the 0 popped off: you can see the bare switch.
+---
+
+<div class="row" aria-hidden="true">
+  <span class="key key--mod"><span class="cap">4</span></span>
+  <span class="socket"><span class="stem"></span></span>
+  <span class="key key--mod"><span class="cap">4</span></span>
+</div>
+
+<style>
+  .row {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    background: var(--plate-2);
+    border-radius: 22px;
+    box-shadow:
+      inset 0 2px 6px var(--shade),
+      inset 0 0 0 1px var(--line);
+  }
+
+  .key {
+    --depth: 9px;
+    --r: 16px;
+  }
+
+  .cap,
+  .socket {
+    width: clamp(72px, 18vw, 104px);
+    aspect-ratio: 1;
+  }
+
+  .cap {
+    padding: 0;
+    font-size: clamp(2.25rem, 7vw, 3.25rem);
+    font-weight: 800;
+    font-stretch: 118%;
+  }
+
+  /* The empty spot: a dark switch housing with a cobalt cross stem. */
+  .socket {
+    display: grid;
+    place-items: center;
+    margin-bottom: 9px;
+    background: #1c1c20;
+    border-radius: 12px;
+    box-shadow: inset 0 4px 10px rgb(0 0 0 / 0.7);
+  }
+
+  .stem {
+    position: relative;
+    width: 34%;
+    height: 34%;
+  }
+
+  .stem::before,
+  .stem::after {
+    content: '';
+    position: absolute;
+    background: var(--accent);
+    border-radius: 2px;
+    box-shadow: 0 0 12px rgb(43 60 255 / 0.6);
+  }
+
+  .stem::before {
+    inset: 38% 0;
+  }
+
+  .stem::after {
+    inset: 0 38%;
+  }
+</style>

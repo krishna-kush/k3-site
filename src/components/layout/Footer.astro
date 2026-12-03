@@ -1,0 +1,99 @@
+---
+import Logo from './Logo.astro';
+import Guard from '../guard/Guard.astro';
+import { projects } from '../../data/projects';
+import { site } from '../../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap grid">
+    <div class="brand">
+      <Logo />
+      <p>Software that hands you the keys.</p>
+    </div>
+
+    <nav aria-label="Apps">
+      <p class="label bare">Apps</p>
+      <ul>
+        {projects.map((p) => <li><a href={p.url}>{p.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <p class="label bare">Talk to us</p>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+
+    <Guard />
+  </div>
+
+  <div class="wrap base">
+    <p>© {year} {site.name}. All keys reserved.</p>
+    <p>No cookies. No trackers. One secret word.</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: clamp(32px, 6vw, 64px);
+    background: var(--plate);
+    border-top: 1px solid var(--line);
+  }
+
+  .grid {
+    display: grid;
+    gap: 36px;
+    padding-block: 56px 40px;
+  }
+
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: 1.6fr 1fr 1fr auto;
+    }
+  }
+
+  .brand {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .brand p {
+    max-width: 24ch;
+    font-weight: 700;
+    font-stretch: 115%;
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  ul a {
+    text-decoration: none;
+  }
+
+  ul a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 20px 28px;
+    font: 400 0.6875rem/1.6 var(--mono);
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+</style>

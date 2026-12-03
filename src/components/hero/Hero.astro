@@ -1,0 +1,99 @@
+---
+import Key from '../keys/Key.astro';
+import KeysWord from './KeysWord.astro';
+import Pad from './pad/Pad.astro';
+import { site } from '../../data/site';
+---
+
+<section class="hero wrap">
+  <div class="copy">
+    <p class="label"><span class="k3">{site.name}</span> · independent software studio</p>
+    <h1>Software that hands you the <KeysWord />.</h1>
+    <p class="lede">
+      We're the studio behind PhoneCanDo, Tarf and Cloudbird. Different apps, one stubborn idea: your phone, your
+      files and your cloud should answer to you.
+    </p>
+    <div class="ctas">
+      <Key href="#apps" tone="mod" size="lg">See the apps <span aria-hidden="true">↓</span></Key>
+      <Key href={`mailto:${site.email}`} size="lg">Say hi</Key>
+    </div>
+  </div>
+
+  <div class="device">
+    <Pad />
+    <p class="hint">
+      <span class="kb">Psst: your keyboard works on this pad. Try P, T or C.</span>
+      <span class="touch">Tap away. Hit the speaker key for the full clack.</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    padding-block: clamp(36px, 7vw, 88px) clamp(64px, 9vw, 112px);
+  }
+
+  @media (min-width: 980px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 56px;
+    }
+  }
+
+  .copy {
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6.6vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .lede {
+    max-width: 38ch;
+    font-size: clamp(1.125rem, 2.2vw, 1.3125rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  .device {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+  }
+
+  .hint {
+    font: 400 0.6875rem/1.5 var(--mono);
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .touch {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .kb {
+      display: none;
+    }
+
+    .touch {
+      display: inline;
+    }
+  }
+</style>

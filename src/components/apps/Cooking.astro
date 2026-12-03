@@ -1,0 +1,76 @@
+---
+// An empty bay for whatever we ship next, so the lineup is never "done".
+import { site } from '../../data/site';
+---
+
+<article class="bay reveal">
+  <span class="key blank" aria-hidden="true"><span class="cap">?</span></span>
+  <div class="text">
+    <p class="status"><i class="led led--wait" aria-hidden="true"></i>In the lab</p>
+    <h3>Something new is cooking.</h3>
+    <p>
+      We're always tinkering. When the next app is ready, it shows up here first. Can't wait? Ask for a peek at <a
+        class="text-link"
+        href={`mailto:${site.email}`}>{site.email}</a
+      >.
+    </p>
+  </div>
+</article>
+
+<style>
+  .bay {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+    padding: clamp(24px, 4.5vw, 44px);
+    border: 1.5px dashed var(--line-2);
+    border-radius: 24px;
+  }
+
+  @media (min-width: 720px) {
+    .bay {
+      grid-template-columns: auto 1fr;
+      gap: 36px;
+    }
+  }
+
+  .blank {
+    --depth: 8px;
+    --r: 16px;
+    justify-self: start;
+    cursor: default;
+  }
+
+  .blank > .cap {
+    width: 76px;
+    height: 72px;
+    font-size: 2rem;
+    font-weight: 800;
+    font-stretch: 118%;
+    color: var(--muted);
+  }
+
+  .text {
+    display: grid;
+    gap: 10px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font: 500 0.6875rem/1 var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 3.4vw, 2.125rem);
+  }
+
+  .text > p:last-child {
+    max-width: 62ch;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+// Applies a saved day/night pick before first paint, so there's no flash of
+// the wrong theme. The key matches KEY in theme.ts.
+---
+
+<script is:inline>
+  try {
+    var t = localStorage.getItem('k3-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>

@@ -1,0 +1,157 @@
+/* Keycaps: every button on the site is a key you can press.
+   A key is the skirt (.key) holding a dished top (.cap). --tint picks the
+   plastic and every shade is mixed from it, so any colour makes a key.
+   Pressing sinks it by --travel: :active for mice, .is-down from press.ts
+   for touch, the keyboard and the keypad. */
+.key {
+  --tint: var(--alpha);
+  --legend: var(--ink);
+  --depth: 6px;
+  --travel: 3px;
+  --r: 11px;
+  --rim: color-mix(in oklab, var(--tint), black 34%);
+  position: relative;
+  display: inline-grid;
+  vertical-align: middle;
+  padding: 2px 3px var(--depth);
+  border: 0;
+  border-radius: var(--r);
+  font: inherit;
+  color: var(--legend);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(
+    color-mix(in oklab, var(--tint), black 4%),
+    color-mix(in oklab, var(--tint), black 17%) 45%,
+    color-mix(in oklab, var(--tint), black 28%)
+  );
+  box-shadow:
+    0 0 0 1px var(--rim),
+    0 calc(var(--depth) * 0.7) calc(var(--depth) * 2) -2px var(--shade),
+    0 1px 1px var(--shade);
+  transition:
+    translate 70ms var(--press),
+    box-shadow 70ms var(--press);
+}
+
+.key > .cap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.6em 1.1em;
+  border-radius: calc(var(--r) - 2px);
+  background: radial-gradient(140% 110% at 50% 0%, color-mix(in oklab, var(--tint), white 12%), var(--tint) 70%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--tint), white 40%),
+    inset 0 -1px 0 color-mix(in oklab, var(--tint), black 8%),
+    0 1px 2px color-mix(in oklab, var(--tint), black 30%);
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .key:hover > .cap {
+    background-color: var(--tint);
+    background-image: radial-gradient(
+      140% 110% at 50% 0%,
+      color-mix(in oklab, var(--tint), white 20%),
+      color-mix(in oklab, var(--tint), white 4%) 70%
+    );
+  }
+}
+
+.key:active,
+.key.is-down {
+  translate: 0 var(--travel);
+  box-shadow:
+    0 0 0 1px var(--rim),
+    0 1px 3px -1px var(--shade),
+    0 0 0 transparent;
+}
+
+.key:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--r);
+}
+
+.key--mod {
+  --tint: var(--mod);
+  --legend: var(--mod-ink);
+}
+
+.key--accent {
+  --tint: var(--accent);
+  --legend: var(--on-accent);
+}
+
+.key--sm {
+  --depth: 4px;
+  --travel: 2px;
+  --r: 8px;
+  font-size: 0.875rem;
+}
+
+.key--sm > .cap {
+  padding: 0.45em 0.85em;
+}
+
+.key--lg {
+  --depth: 7px;
+  --travel: 4px;
+  --r: 13px;
+  font-size: 1.0625rem;
+}
+
+.key--lg > .cap {
+  padding: 0.85em 1.45em;
+}
+
+.key--xl {
+  --depth: 10px;
+  --travel: 6px;
+  --r: 18px;
+}
+
+/* Status lights. */
+.led {
+  --on: var(--led-go);
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--on), white 55%), var(--on) 60%);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--on), black 35%),
+    0 0 10px 1px color-mix(in oklab, var(--on), transparent 35%);
+}
+
+.led--wait {
+  --on: var(--led-wait);
+  animation: k3-led-blink 1.6s steps(1) infinite;
+}
+
+/* An LED that's off: dark glass. */
+.led--off {
+  background: color-mix(in oklab, var(--on), black 55%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+@keyframes k3-led-blink {
+  60% {
+    opacity: 0.25;
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--on), black 35%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led--wait {
+    animation: none;
+  }
+}

@@ -1,0 +1,46 @@
+---
+// The layer that keycap confetti (see confetti.ts) flies through.
+---
+
+<div class="confetti" data-confetti aria-hidden="true"></div>
+
+<script>
+  import './confetti';
+</script>
+
+<style>
+  .confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Each bit is a little keycap: a coloured top on a darker skirt. */
+  .confetti :global(i) {
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+    background: var(--c);
+    border-radius: 2px;
+    box-shadow:
+      0 2px 0 color-mix(in oklab, var(--c), black 35%),
+      0 0 0 0.5px rgb(0 0 0 / 0.25);
+    rotate: var(--spin);
+    animation: k3-confetti 1.5s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+  }
+
+  @keyframes k3-confetti {
+    30% {
+      translate: var(--tx) var(--ty);
+      opacity: 1;
+    }
+    100% {
+      translate: calc(var(--tx) * 1.3) calc(var(--ty) + 320px);
+      rotate: calc(var(--spin) * 2.5);
+      opacity: 0;
+    }
+  }
+</style>

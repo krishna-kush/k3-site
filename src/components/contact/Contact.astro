@@ -1,0 +1,102 @@
+---
+// The contact panel: one big Enter key straight to our inbox, and a small
+// key to copy the address.
+import Screws from '../hw/Screws.astro';
+import Key from '../keys/Key.astro';
+import { site } from '../../data/site';
+
+const asks = ['Got an idea?', 'Found a bug?', 'Want to build with us?'];
+---
+
+<section class="section wrap" id="contact">
+  <div class="panel plate reveal">
+    <Screws />
+    <ul class="asks" aria-label="Reasons to write">
+      {asks.map((ask) => <li>{ask}</li>)}
+    </ul>
+    <h2>Say hi. A human answers.</h2>
+    <Key href={`mailto:${site.email}`} tone="accent" size="xl" class="enter" data-pitch="0.7">
+      <span class="ret" aria-hidden="true">↵</span>
+      {site.email}
+    </Key>
+    <Key size="sm" data-copy={site.email}>Copy address</Key>
+  </div>
+</section>
+
+<script>
+  import './copy';
+</script>
+
+<style>
+  /* A speaker-grille dot field that fades out toward the middle. */
+  .panel {
+    display: grid;
+    gap: 26px;
+    justify-items: center;
+    padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 56px);
+    text-align: center;
+    background:
+      radial-gradient(circle, var(--line-2) 1.2px, transparent 1.6px) 0 0 / 14px 14px,
+      var(--plate);
+    border-radius: 32px;
+  }
+
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 70% at 50% 50%, var(--plate) 35%, transparent 100%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .panel > :global(*) {
+    position: relative;
+  }
+
+  .panel > :global(.screw) {
+    position: absolute;
+  }
+
+  .asks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .asks li {
+    padding: 7px 12px;
+    font: 500 0.6875rem/1 var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--bg);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  h2 {
+    max-width: 16ch;
+    font-size: clamp(2.125rem, 6vw, 4rem);
+  }
+
+  .panel :global(.enter) {
+    max-width: 100%;
+    font-size: clamp(1.0625rem, 3.4vw, 1.75rem);
+    font-weight: 700;
+  }
+
+  .panel :global(.enter > .cap) {
+    position: relative;
+    padding: 0.95em 1.5em 0.95em 1.9em;
+  }
+
+  .ret {
+    position: absolute;
+    top: 0.45em;
+    left: 0.6em;
+    font-size: 0.7em;
+    opacity: 0.7;
+  }
+</style>

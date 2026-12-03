@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Key from '../components/keys/Key.astro';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import MissingKey from '../components/lost/MissingKey.astro';
+---
+
+<Base title="404 · k3" description="Key not found.">
+  <Header />
+  <main class="wrap lost">
+    <MissingKey />
+    <p class="label">Error 404</p>
+    <h1>Key not found.</h1>
+    <p class="say">This page popped off somewhere. We looked under the keyboard and found crumbs, but no page.</p>
+    <Key href="/" tone="accent" size="lg"><kbd>Esc</kbd> Back to k3</Key>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') location.href = '/';
+  });
+</script>
+
+<style>
+  .lost {
+    display: grid;
+    gap: 22px;
+    justify-items: center;
+    padding-block: clamp(48px, 10vw, 120px);
+    text-align: center;
+  }
+
+  .lost > :global(.row) {
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+  }
+
+  .say {
+    max-width: 40ch;
+    font-size: 1.1875rem;
+    color: var(--muted);
+  }
+
+  kbd {
+    padding: 2px 6px;
+    font: 600 0.6875rem/1.2 var(--mono);
+    text-transform: uppercase;
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 4px;
+  }
+</style>

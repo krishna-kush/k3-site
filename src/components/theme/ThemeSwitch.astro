@@ -1,0 +1,63 @@
+---
+// A hardware slide switch for day and night. The knob's spot comes from
+// --night in CSS, so it's right before any script runs.
+---
+
+<button class="switch" type="button" role="switch" aria-checked="false" aria-label="Night mode" data-theme-switch>
+  <span class="word" aria-hidden="true">Day</span>
+  <span class="track" aria-hidden="true"><span class="knob"></span></span>
+  <span class="word" aria-hidden="true">Night</span>
+</button>
+
+<script>
+  import './switch';
+</script>
+
+<style>
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 4px;
+    font: 500 0.625rem/1 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .track {
+    position: relative;
+    width: 46px;
+    height: 24px;
+    padding: 3px;
+    background: var(--plate-2);
+    border-radius: 7px;
+    box-shadow:
+      inset 0 2px 4px var(--shade),
+      inset 0 0 0 1px var(--line-2),
+      0 1px 0 var(--sheen);
+  }
+
+  /* A ridged slider knob. */
+  .knob {
+    display: block;
+    width: 20px;
+    height: 18px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 3px, rgb(0 0 0 / 0.14) 3px 4px) center / 10px 9px no-repeat,
+      linear-gradient(var(--alpha), color-mix(in oklab, var(--alpha), black 14%));
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--alpha), black 40%),
+      0 2px 3px var(--shade);
+    translate: calc(var(--night) * 20px) 0;
+    transition: translate 0.35s var(--spring);
+  }
+
+  .switch:active .knob {
+    scale: 0.94;
+  }
+</style>

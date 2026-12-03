@@ -1,0 +1,20 @@
+/* When the theme flips, the new one spreads out in a circle from the switch
+   you pressed (theme.ts sets --vt-x and --vt-y). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: k3-lights 0.6s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+@keyframes k3-lights {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 0));
+  }
+}

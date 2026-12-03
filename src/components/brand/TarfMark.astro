@@ -1,0 +1,15 @@
+---
+// Tarf's own app icon (copied from the tarf web app).
+interface Props {
+  size?: number;
+}
+const { size = 40 } = Astro.props;
+---
+
+<img src="/marks/tarf.png" width={size} height={size} alt="" loading="lazy" decoding="async" />
+
+<style>
+  img {
+    border-radius: 22%;
+  }
+</style>

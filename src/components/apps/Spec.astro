@@ -1,0 +1,44 @@
+---
+// A spec sheet: label on the left, value on the right, ruled like a datasheet.
+interface Props {
+  rows: [string, string | undefined][];
+}
+const rows = Astro.props.rows.filter((row): row is [string, string] => Boolean(row[1]));
+---
+
+<dl class="spec">
+  {
+    rows.map(([k, v]) => (
+      <div>
+        <dt>{k}</dt>
+        <dd>{v}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .spec {
+    border-top: 1px solid var(--line-2);
+  }
+
+  .spec div {
+    display: grid;
+    grid-template-columns: 7.5em 1fr;
+    gap: 12px;
+    padding-block: 11px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dt {
+    padding-top: 0.25em;
+    font: 500 0.6875rem/1.4 var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  dd {
+    font-weight: 550;
+  }
+</style>
